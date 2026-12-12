@@ -1,4 +1,4 @@
-# Memoria.MEMORIA ✨
+# Memoria. ✨
 
 Chaque souvenir mérite sa place.
 
@@ -39,4 +39,4 @@ MEMORIA — Votre histoire, votre univers, vos souvenirs.
 
 ---
 
-Projet en cours de création.
+
