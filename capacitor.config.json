@@ -1,0 +1,8 @@
+{
+  "appId": "com.memoria.app",
+  "appName": "Memoria",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
