@@ -76,30 +76,44 @@ const universeData={
 function stopMusic(){document.getElementById('musicPlayer').innerHTML=''}
 function startMusic(d){const box=document.getElementById('musicPlayer');box.innerHTML='';const frame=document.createElement('iframe');frame.title='Memoria — '+d.song;frame.src='https://www.youtube.com/embed/'+d.video+'?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&loop=1&playlist='+d.video;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.setAttribute('allowfullscreen','');box.appendChild(frame)}
 let secretClicks=0;
-const secretMessages=[
-'✦ Tu viens de trouver un petit secret. Les plus beaux souvenirs se cachent parfois là où on ne les cherche pas.',
-'✦ Certaines histoires ne s’effacent jamais. Elles attendent juste qu’on les retrouve.',
-'✦ Si tu es arrivé jusqu’ici, c’est que tu sais regarder au-delà des apparences.',
-'✦ Garde près de toi les instants qui font battre ton cœur.',
-'✦ Même les jours ordinaires peuvent devenir des trésors.',
-'✦ Il existe des souvenirs qu’aucune photo ne pourra raconter.',
-'✦ Ce lieu garde un peu de magie pour ceux qui prennent le temps.',
-'✦ Parfois, se perdre est la meilleure façon de se retrouver.',
-'✦ Un sourire peut cacher toute une histoire.',
-'✦ Reviens ici quand tu auras besoin d’un peu de douceur.',
-'✦ Les plus belles choses sont souvent celles qu’on n’avait pas prévues.',
-'✦ Tu écris ton histoire, un souvenir après l’autre.',
-'✦ Le temps passe, mais certains instants restent à jamais.',
-'✦ Ce secret est à toi. Ne le laisse pas devenir un simple souvenir.',
-'✦ Derrière chaque porte, il y a une partie de toi.',
-'✦ Les petits moments font les grandes vies.',
-'✦ N’oublie jamais la personne que tu étais dans ces instants.',
-'✦ Il y a encore tant de belles histoires à vivre.',
-'✦ Tu n’as pas besoin d’un endroit parfait pour créer un souvenir parfait.',
-'✦ La magie de Memoria, c’est tout ce que tu choisis d’y garder.'
-];
-let lastSecretMessage=-1;
-function revealSecret(){secretClicks++;if(secretClicks>=5){const note=document.getElementById('secretNote');let next=Math.floor(Math.random()*secretMessages.length);if(secretMessages.length>1&&next===lastSecretMessage)next=(next+1)%secretMessages.length;lastSecretMessage=next;note.textContent=secretMessages[next];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');secretClicks=0}}
+const secretMessages={
+'Famille':[
+'✦ Les bras de ceux qu’on aime restent notre premier refuge.',
+'✦ Peu importe la distance, la famille laisse une lumière allumée.',
+'✦ Un jour, ces petits instants seront les plus grands trésors.',
+'✦ Il y a des voix qu’on reconnaît même les yeux fermés.',
+'✦ L’amour d’une famille se cache souvent dans les gestes simples.'
+],
+'Voyages':[
+'✦ Quelque part, une route attend encore de te surprendre.',
+'✦ Tu n’as pas besoin de connaître la destination pour vivre l’aventure.',
+'✦ Les plus beaux paysages sont parfois ceux qu’on partage.',
+'✦ Un billet, un détour, une rencontre… et toute une histoire commence.',
+'✦ Le monde est immense : garde toujours une place pour l’inattendu.'
+],
+'Bad Trip':[
+'✦ Cette idée semblait brillante… jusqu’au lendemain matin.',
+'✦ Les meilleurs souvenirs commencent parfois par « surtout, ne le raconte à personne ».',
+'✦ Si tout le monde en rit encore, c’est que la soirée était légendaire.',
+'✦ À certaines nuits, il manque juste un peu de bon sens.',
+'✦ On était censés rentrer tôt. Quelle belle fiction !'
+],
+'Émotions':[
+'✦ Même un cœur silencieux a mille choses à raconter.',
+'✦ Tu as le droit de ressentir profondément et de recommencer doucement.',
+'✦ Certaines blessures deviennent des fenêtres vers la lumière.',
+'✦ Les émotions ne sont pas des faiblesses : elles sont la preuve que tu vis.',
+'✦ Un jour, tu comprendras peut-être pourquoi ce moment devait exister.'
+],
+'Ma vie':[
+'✦ N’attends pas un grand événement pour célébrer ta propre histoire.',
+'✦ La personne que tu deviens mérite autant d’amour que celle que tu étais.',
+'✦ Un petit pas aujourd’hui peut devenir un grand souvenir demain.',
+'✦ Ta vie n’a pas besoin d’être parfaite pour être extraordinaire.',
+'✦ Continue d’écrire : tes plus belles pages ne sont peut-être pas encore là.'
+]};
+const lastSecretMessage={};
+function revealSecret(){secretClicks++;if(secretClicks>=5){const universe=document.getElementById('universeName').textContent;const messages=secretMessages[universe]||secretMessages['Ma vie'];let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===lastSecretMessage[universe])next=(next+1)%messages.length;lastSecretMessage[universe]=next;const note=document.getElementById('secretNote');note.textContent=messages[next];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');secretClicks=0}}
 
 function openUniverse(name){const d=universeData[name];if(!d)return;document.getElementById('universeName').textContent=name;document.getElementById('universeKicker').textContent=d.kicker;document.getElementById('universeDesc').textContent=d.desc;document.getElementById('universeQuote').textContent=d.quote;document.getElementById('universeHero').style.setProperty('--universe-image',d.image);document.getElementById('universeScreen').classList.add('open');document.body.style.overflow='hidden';document.getElementById('secretNote').classList.remove('show');secretClicks=0;makeSparkles();startMusic(d)}
 function closeUniverse(){document.getElementById('universeScreen').classList.remove('open');document.body.style.overflow='';stopMusic()}
