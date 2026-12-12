@@ -48,7 +48,7 @@ footer{padding:28px 6vw;background:#111310;color:#77786e;font-size:10px;letter-s
 @media(max-width:600px){.music-player iframe{width:min(100%,280px);height:158px}.universe-close{top:14px;right:14px}}
 .music-player iframe{width:1px!important;height:1px!important;position:fixed!important;left:-10px!important;bottom:0!important;opacity:.01!important;pointer-events:none!important;border:0!important}.music-label{display:none!important}
 </style></head><body>
-<header class="top"><div class="logo">memoria<i>.</i></div><nav class="toplinks"><a href="#univers">Les univers</a><a href="#mur">Mes souvenirs</a><a href="#capsules">Capsules</a><div class="profile">M</div></nav></header>
+<header class="top"><div class="logo" onclick="tapMemoriaLogo()">memoria<i>.</i></div><nav class="toplinks"><a href="#univers">Les univers</a><a href="#mur">Mes souvenirs</a><a href="#capsules">Capsules</a><div class="profile">M</div></nav></header>
 <section class="landing"><div class="intro"><div class="eyebrow">✦ UN MONDE RIEN QU'À VOUS ✦</div><h1>Entrez dans<br>votre <em>histoire.</em></h1><p>Il y a des souvenirs qu'on raconte, d'autres qu'on garde au fond de soi. Memoria est l'endroit où toutes vos histoires peuvent vivre.</p><button class="enter" onclick="document.getElementById('univers').scrollIntoView({behavior:'smooth'})">Découvrir mon monde&nbsp; ↓</button></div><div class="scrollhint">Faites défiler pour entrer</div></section>
 <section class="world" id="univers"><div class="worldhead"><div class="eyebrow">CHOISISSEZ VOTRE PASSAGE</div><h2>Cinq portes. Mille histoires.</h2><p>Chaque univers a sa lumière, son humeur, ses secrets.</p></div><div class="portals">
 <a class="portal" href="#mur" onclick="openUniverse('Famille')"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=85" alt=""><div><span class="symbol">♡</span><h3>Famille</h3><p>Les racines, les liens, les visages aimés.</p></div></a>
@@ -70,9 +70,12 @@ const universeData={
 'Voyages':{song:'Midnight City — M83',video:'dX3k_QDnzHE',image:"url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=90')",kicker:'AILLEURS, MAIS TOUJOURS UN PEU CHEZ SOI',desc:'Des routes inconnues, des nuits nouvelles, des paysages qui restent en nous longtemps après le retour.',quote:'Le monde est grand. Vos histoires aussi.'},
 'Bad Trip':{song:'I Gotta Feeling — The Black Eyed Peas',video:'uSD4vsh1zDA',image:"url('https://images.unsplash.com/photo-1746564465013-962034dce645?auto=format&fit=crop&w=2000&q=90')",kicker:'LES NUITS QUI DÉRAILLENT',desc:'Les soirées improbables, les fous rires, les plans catastrophiques et les histoires qu’on racontera encore dans dix ans.',quote:'C’était peut-être une mauvaise idée. Mais quelle histoire !'},
 'Émotions':{song:'After Hours — The Weeknd',video:'1DpH-icPpl0',image:"url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=90')",kicker:'CE QUI NOUS TRAVERSE',desc:'Les instants fragiles, les grandes joies, les silences et les renaissances. Un refuge pour tout ce qui ne se voit pas.',quote:'Même les émotions les plus discrètes méritent une place.'},
-'Ma vie':{song:'The Less I Know the Better — Tame Impala',video:'2SUwOgmvzK4',image:"url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90')",kicker:'LES PETITS RIENS, LES GRANDES CHOSES',desc:'Les journées ordinaires, les détails auxquels personne ne fait attention et qui, un jour, deviennent précieux.',quote:'Votre vie est déjà une belle histoire.'}
+'Ma vie':{song:'The Less I Know the Better — Tame Impala',video:'2SUwOgmvzK4',image:"url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=90')",kicker:'LES PETITS RIENS, LES GRANDES CHOSES',desc:'Les journées ordinaires, les détails auxquels personne ne fait attention et qui, un jour, deviennent précieux.',quote:'Votre vie est déjà une belle histoire.'},
+'Carnet Intime':{song:'',video:'',image:"url('https://images.unsplash.com/photo-1455390582262-044cmeet?auto=format&fit=crop&w=1800&q=90')",kicker:'UN ENDROIT QUI N’APPARTIENT QU’À VOUS',desc:'Les pensées qu’on garde pour soi, les confidences, les rêves et les mots qu’on n’a jamais osé dire. Ici, vous pouvez tout déposer, sans jugement.',quote:'Certaines pages n’ont pas besoin d’être lues par le monde.'}
 };
 
+let secretDoorUnlocked=false,logoTapCount=0,logoTapTimer=null;
+function tapMemoriaLogo(){logoTapCount++;clearTimeout(logoTapTimer);logoTapTimer=setTimeout(()=>logoTapCount=0,1800);if(logoTapCount>=7){logoTapCount=0;secretDoorUnlocked=true;const select=document.getElementById('universe');if(![...select.options].some(o=>o.value==='Carnet Intime'))select.add(new Option('Carnet Intime','Carnet Intime'));openUniverse('Carnet Intime')}}
 function stopMusic(){document.getElementById('musicPlayer').innerHTML=''}
 function startMusic(d){const box=document.getElementById('musicPlayer');box.innerHTML='';const frame=document.createElement('iframe');frame.title='Memoria — '+d.song;frame.src='https://www.youtube.com/embed/'+d.video+'?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&loop=1&playlist='+d.video;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.setAttribute('allowfullscreen','');box.appendChild(frame)}
 let secretClicks=0;
@@ -111,11 +114,18 @@ const secretMessages={
 '✦ Un petit pas aujourd’hui peut devenir un grand souvenir demain.',
 '✦ Ta vie n’a pas besoin d’être parfaite pour être extraordinaire.',
 '✦ Continue d’écrire : tes plus belles pages ne sont peut-être pas encore là.'
+],
+'Carnet Intime':[
+'✦ Tu peux être entièrement toi-même sur ces pages.',
+'✦ Ce que tu ressens mérite d’être entendu, même si tu le gardes pour toi.',
+'✦ Ici, aucun masque n’est nécessaire.',
+'✦ Certaines vérités ont simplement besoin d’un endroit où se poser.',
+'✦ Cette page est à toi. Écris sans avoir peur du regard des autres.'
 ]};
 const lastSecretMessage={};
 function revealSecret(){secretClicks++;if(secretClicks>=5){const universe=document.getElementById('universeName').textContent;const messages=secretMessages[universe]||secretMessages['Ma vie'];let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===lastSecretMessage[universe])next=(next+1)%messages.length;lastSecretMessage[universe]=next;const note=document.getElementById('secretNote');note.textContent=messages[next];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');secretClicks=0}}
 
-function openUniverse(name){const d=universeData[name];if(!d)return;document.getElementById('universeName').textContent=name;document.getElementById('universeKicker').textContent=d.kicker;document.getElementById('universeDesc').textContent=d.desc;document.getElementById('universeQuote').textContent=d.quote;document.getElementById('universeHero').style.setProperty('--universe-image',d.image);document.getElementById('universeScreen').classList.add('open');document.body.style.overflow='hidden';document.getElementById('secretNote').classList.remove('show');secretClicks=0;makeSparkles();startMusic(d)}
+function openUniverse(name){if(name==='Carnet Intime'&&!secretDoorUnlocked)return;const d=universeData[name];if(!d)return;document.getElementById('universeName').textContent=name;document.getElementById('universeKicker').textContent=d.kicker;document.getElementById('universeDesc').textContent=d.desc;document.getElementById('universeQuote').textContent=d.quote;document.getElementById('universeHero').style.setProperty('--universe-image',d.image);document.getElementById('universeScreen').classList.add('open');document.body.style.overflow='hidden';document.getElementById('secretNote').classList.remove('show');secretClicks=0;makeSparkles();if(name==='Carnet Intime')stopMusic();else startMusic(d)}
 function closeUniverse(){document.getElementById('universeScreen').classList.remove('open');document.body.style.overflow='';stopMusic()}
 
 function enterUniverse(){const name=document.getElementById('universeName').textContent;closeUniverse();setFilter(name);document.getElementById('mur').scrollIntoView({behavior:'smooth'})}
