@@ -182,6 +182,74 @@ footer{padding:28px 6vw;background:#111310;color:#77786e;font-size:10px;letter-s
 .forbidden-letter h3{font:21px 'Cormorant Garamond',serif;margin:6px 0}
 .forbidden-letter p{white-space:pre-wrap;font-size:12px;line-height:1.7}
 @media(max-width:520px){.forbidden-tools{grid-template-columns:1fr 1fr}.forbidden-tool{padding:11px;min-height:100px}}
+
+/* MEMORIA — direction artistique hybride : un univers, une émotion */
+:root{--gold:#d9b985;--ink:#f7f0e7;--muted:#c8bdad;--night:#10110f}
+body{background:#10110f}
+.top{background:linear-gradient(180deg,#10110f99,transparent);border-bottom-color:#ffffff12;backdrop-filter:blur(8px)}
+.logo{font-size:31px;letter-spacing:.4px;text-shadow:0 3px 25px #0008}
+.landing{min-height:100svh;background:#171713}
+.landing:before{background:linear-gradient(90deg,#11130feF 0%,#11130fa8 42%,#11130f1c 100%),url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90') center/cover}
+.intro h1{font-size:clamp(60px,9vw,118px);line-height:.94;letter-spacing:-3.5px;text-shadow:0 10px 40px #0008}
+.intro h1 em{color:#e4c99d}
+.intro p{font-size:15px;max-width:470px;color:#eee4d5}
+.enter{box-shadow:0 10px 32px #0003}
+.world{background:radial-gradient(ellipse at 50% 0%,#373329 0%,#1b1a17 45%,#10110f 100%);padding-top:86px}
+.worldhead h2{letter-spacing:-1.5px}
+.worldhead p{font-size:14px}
+.portals{grid-template-columns:1.05fr 1.05fr .95fr 1fr 1fr;gap:15px}
+.portal{height:410px;border-radius:18px;justify-content:flex-start;text-align:left;padding:24px;align-items:end;border:1px solid #ffffff25;box-shadow:0 18px 45px #0003}
+.portal:before{background:linear-gradient(0deg,#080907ed 0%,#10120c50 52%,#ffffff03 100%)}
+.portal img{filter:saturate(.82);transition:transform 1s,filter .8s}
+.portal:hover img{filter:saturate(1.12)}
+.portal>div{width:100%;position:relative}
+.portal .symbol{font-size:28px;margin-bottom:18px;text-shadow:0 3px 15px #000}
+.portal h3{font-size:29px;letter-spacing:-.4px}
+.portal p{max-width:190px;font-size:11px;line-height:1.65}
+.portal:nth-child(1){border-radius:22px 22px 90px 22px;border-color:#d8b88c55}
+.portal:nth-child(1):before{background:linear-gradient(0deg,#1b120deF 0%,#8b634444 55%,#f5d9a011 100%)}
+.portal:nth-child(2){border-radius:150px 150px 18px 18px}
+.portal:nth-child(2):before{background:linear-gradient(0deg,#101923ef 0%,#18344a40 56%,#ffffff05 100%)}
+.portal:nth-child(3){border-radius:8px;border-color:#d56b9b88;box-shadow:0 0 0 1px #d56b9b18,0 18px 45px #0006}
+.portal:nth-child(3):before{background:linear-gradient(0deg,#120913f5 0%,#4c123b88 55%,#e43d8a24 100%)}
+.portal:nth-child(3) h3{color:#ffd9ed;text-shadow:0 0 22px #e13b9b99}
+.portal:nth-child(4){border-radius:70px 12px 70px 12px;border-color:#b7a2c477}
+.portal:nth-child(4):before{background:linear-gradient(0deg,#191320f2 0%,#63506b55 58%,#ffffff05 100%)}
+.portal:nth-child(5){border-radius:4px;border-color:#d4c7a355}
+.portal:nth-child(5):before{background:linear-gradient(0deg,#151713ed 0%,#82714a44 58%,#ffffff05 100%)}
+.story{background:#e9dfd1}
+.storytile{border-radius:3px}
+.memories{background:linear-gradient(180deg,#171916,#10110f)}
+.capsulezone{background:linear-gradient(120deg,#252c27,#191b17)}
+/* Le décor de chaque univers change avec sa porte */
+.universe-screen[data-universe="Famille"] .universe-hero:after{background:linear-gradient(0deg,#17100cf5 0%,#38261d55 58%,#d9b98522 100%)}
+.universe-screen[data-universe="Famille"] .universe-content small{color:#f0c991}
+.universe-screen[data-universe="Voyages"] .universe-hero:after{background:linear-gradient(0deg,#0b1420f5 0%,#132a4666 58%,#7bb6d322 100%)}
+.universe-screen[data-universe="Voyages"] .universe-content small{color:#a9d6e8}
+.universe-screen[data-universe="Bad Trip"] .universe-hero:after{background:linear-gradient(0deg,#100713f7 0%,#39102f99 58%,#ed3f9c35 100%)}
+.universe-screen[data-universe="Bad Trip"] .universe-content small{color:#ff9bd0}
+.universe-screen[data-universe="Bad Trip"] .universe-content h2{text-shadow:0 0 35px #ed3f9c66}
+.universe-screen[data-universe="Émotions"] .universe-hero:after{background:linear-gradient(0deg,#17111df5 0%,#44324d77 58%,#c6a9d533 100%)}
+.universe-screen[data-universe="Émotions"] .universe-content small{color:#d8b9e8}
+.universe-screen[data-universe="Ma vie"] .universe-hero:after{background:linear-gradient(0deg,#11150ff5 0%,#41432b66 58%,#d9d09a22 100%)}
+.universe-screen[data-universe="Ma vie"] .universe-content small{color:#e5d69c}
+@media(max-width:900px){.portals{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){
+ .top{background:#11130f99}
+ .landing{min-height:92svh}
+ .intro h1{font-size:clamp(58px,16vw,76px);letter-spacing:-2.5px}
+ .world{padding:60px 15px 65px}
+ .portals{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .portal,.portal:nth-child(4),.portal:nth-child(5){height:270px;padding:17px;border-radius:16px}
+ .portal:nth-child(1){border-radius:16px 16px 65px 16px}
+ .portal:nth-child(2){border-radius:100px 100px 14px 14px}
+ .portal:nth-child(3){border-radius:7px}
+ .portal:nth-child(4){border-radius:55px 10px 55px 10px}
+ .portal:nth-child(5){border-radius:4px}
+ .portal h3{font-size:23px}
+ .portal p{font-size:9px}
+ .portal:last-child{grid-column:span 2;width:58%;justify-self:center}
+}
 </style></head><body>
 <header class="top"><div class="logo" onclick="tapMemoriaLogo()">memoria<i>.</i></div><nav class="toplinks"><a href="#univers">Les univers</a><a href="#mur">Mes souvenirs</a><a href="#capsules">Capsules</a><div class="profile">M</div></nav></header>
 <section class="landing"><div class="intro"><div class="eyebrow">✦ UN MONDE RIEN QU'À VOUS ✦</div><h1>Entrez dans<br>votre <em>histoire.</em></h1><p>Il y a des souvenirs qu'on raconte, d'autres qu'on garde au fond de soi. Memoria est l'endroit où toutes vos histoires peuvent vivre.</p><button class="enter" onclick="document.getElementById('univers').scrollIntoView({behavior:'smooth'})">Découvrir mon monde&nbsp; ↓</button></div><div class="scrollhint">Faites défiler pour entrer</div></section>
@@ -263,7 +331,7 @@ const secretMessages={
 const lastSecretMessage={};
 function revealSecret(){secretClicks++;if(secretClicks>=5){const universe=document.getElementById('universeName').textContent;const messages=secretMessages[universe]||secretMessages['Ma vie'];let next=Math.floor(Math.random()*messages.length);if(messages.length>1&&next===lastSecretMessage[universe])next=(next+1)%messages.length;lastSecretMessage[universe]=next;const note=document.getElementById('secretNote');note.textContent=messages[next];note.classList.remove('show');void note.offsetWidth;note.classList.add('show');secretClicks=0}}
 
-function openUniverse(name){if(name==='Carnet Intime'&&!secretDoorUnlocked)return;const d=universeData[name];if(!d)return;document.getElementById('universeName').textContent=name;document.getElementById('universeKicker').textContent=d.kicker;document.getElementById('universeDesc').textContent=d.desc;document.getElementById('universeQuote').textContent=d.quote;document.getElementById('universeHero').style.setProperty('--universe-image',d.image);document.getElementById('universeScreen').classList.toggle('intimate',name==='Carnet Intime');document.getElementById('universeScreen').classList.add('open');document.body.style.overflow='hidden';document.getElementById('secretNote').classList.remove('show');secretClicks=0;makeSparkles();if(name==='Carnet Intime'){stopMusic();renderIntimateJournal()}else startMusic(d)}
+function openUniverse(name){if(name==='Carnet Intime'&&!secretDoorUnlocked)return;const d=universeData[name];if(!d)return;document.getElementById('universeName').textContent=name;document.getElementById('universeScreen').dataset.universe=name;document.getElementById('universeKicker').textContent=d.kicker;document.getElementById('universeDesc').textContent=d.desc;document.getElementById('universeQuote').textContent=d.quote;document.getElementById('universeHero').style.setProperty('--universe-image',d.image);document.getElementById('universeScreen').classList.toggle('intimate',name==='Carnet Intime');document.getElementById('universeScreen').classList.add('open');document.body.style.overflow='hidden';document.getElementById('secretNote').classList.remove('show');secretClicks=0;makeSparkles();if(name==='Carnet Intime'){stopMusic();renderIntimateJournal()}else startMusic(d)}
 function closeUniverse(){document.getElementById('universeScreen').classList.remove('open');document.body.style.overflow='';stopMusic()}
 
 
