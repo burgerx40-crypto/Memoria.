@@ -74,7 +74,7 @@ const universeData={
 };
 
 function stopMusic(){document.getElementById('musicPlayer').innerHTML=''}
-function startMusic(d){const box=document.getElementById('musicPlayer');box.innerHTML='<iframe title="Memoria — '+d.song+'" src="https://www.youtube-nocookie.com/embed/'+d.video+'?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&enablejsapi=1" allow="autoplay; encrypted-media; picture-in-picture" loading="eager"></iframe>'}
+function startMusic(d){const box=document.getElementById('musicPlayer');box.innerHTML='';const frame=document.createElement('iframe');frame.title='Memoria — '+d.song;frame.src='https://www.youtube.com/embed/'+d.video+'?autoplay=1&mute=0&playsinline=1&controls=0&rel=0&loop=1&playlist='+d.video;frame.allow='autoplay; encrypted-media; picture-in-picture';frame.setAttribute('allowfullscreen','');box.appendChild(frame)}
 let secretClicks=0;
 function revealSecret(){secretClicks++;if(secretClicks>=5){document.getElementById('secretNote').classList.add('show');secretClicks=0}}
 
