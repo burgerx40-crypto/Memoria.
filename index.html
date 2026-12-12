@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171714"><title>Memoria — Entrez dans vos souvenirs</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f8f2e8;--muted:#c1b8a9;--gold:#d6b27a;--rust:#c57c61;--night:#111310;--glass:#171a17bd}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--night);color:var(--ink);font-family:'DM Sans',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}a{color:inherit}
@@ -67,6 +67,27 @@ footer{padding:28px 6vw;background:#111310;color:#77786e;font-size:10px;letter-s
 .universe-screen.intimate .secret-note{border-color:#b87c8588;background:#21101bdc;color:#f1d5d5;font-size:20px}
 .universe-screen.intimate .universe-sparkles i{background:#e3b8bf;box-shadow:0 0 15px 3px #bd7888}
 @media(max-width:600px){.universe-screen.intimate .universe-hero{padding:24px;align-items:end}.universe-screen.intimate .universe-content{padding:24px 18px}.universe-screen.intimate .universe-content h2{font-size:67px}.universe-screen.intimate .universe-content p{font-size:15px}.universe-screen.intimate .universe-bottom{padding:42px 24px 60px}}
+
+/* Typographie gothique subtile du Carnet Intime */
+.universe-screen.intimate .universe-content h2,
+.universe-screen.intimate .universe-bottom h3{
+  font-family:'UnifrakturMaguntia','Playfair Display',serif;
+  font-style:normal;
+  font-weight:400;
+  letter-spacing:.3px;
+}
+.universe-screen.intimate .universe-content h2{font-size:clamp(70px,9.5vw,124px);line-height:1.05}
+.universe-screen.intimate .universe-bottom h3{font-size:clamp(32px,4.2vw,48px)}
+.universe-screen.intimate .universe-content p,
+.universe-screen.intimate .universe-bottom p,
+.universe-screen.intimate .universe-actions button{
+  font-family:'DM Sans',sans-serif;
+}
+@media(max-width:600px){
+  .universe-screen.intimate .universe-content h2{font-size:76px;line-height:1.05}
+  .universe-screen.intimate .universe-bottom h3{font-size:36px}
+}
+
 </style></head><body>
 <header class="top"><div class="logo" onclick="tapMemoriaLogo()">memoria<i>.</i></div><nav class="toplinks"><a href="#univers">Les univers</a><a href="#mur">Mes souvenirs</a><a href="#capsules">Capsules</a><div class="profile">M</div></nav></header>
 <section class="landing"><div class="intro"><div class="eyebrow">✦ UN MONDE RIEN QU'À VOUS ✦</div><h1>Entrez dans<br>votre <em>histoire.</em></h1><p>Il y a des souvenirs qu'on raconte, d'autres qu'on garde au fond de soi. Memoria est l'endroit où toutes vos histoires peuvent vivre.</p><button class="enter" onclick="document.getElementById('univers').scrollIntoView({behavior:'smooth'})">Découvrir mon monde&nbsp; ↓</button></div><div class="scrollhint">Faites défiler pour entrer</div></section>
